@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Create Booking</h1>
+
+<form class="panel" method="post">
+  <div class="grid">
+    <label>Slot
+      <select name="slot_id" required>
+        {% for s in slots %}
+          <option value="{{ s._id }}">{{ s.name }} ({{ s.type }})</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Vehicle Plate <input name="plate" placeholder="TN09AB1234" required></label>
+    <label>Start <input type="datetime-local" name="start" required></label>
+    <label>End <input type="datetime-local" name="end" required></label>
+  </div>
+  <button type="submit">Book Slot</button>
+</form>
+{% endblock

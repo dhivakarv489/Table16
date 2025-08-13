@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Manage Slots</h1>
+
+<form class="panel" method="post">
+  <h3>Create Slot</h3>
+  <div class="grid">
+    <label>Slot Name <input name="name" placeholder="A-01" required></label>
+    <label>Level <input name="level" placeholder="L1"></label>
+    <label>Type
+      <select name="type">
+        <option>Regular</option>
+        <option>EV</option>
+        <option>Handicap</option>
+      </select>
+    </label>
+  </div>
+  <label>Notes <input name="notes" placeholder="Near elevator"></label>
+  <button type="submit">Add Slot</button>
+</form>
+
+<section class="panel">
+  <h3>All Slots</h3>
+  <table class="table">
+    <thead><tr><th>Name</th><th>Level</th><th>Type</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>
+    {% for s in slots %}
+      <tr>
+        <td>{{ s.name }}</td>
+        <td>{{ s.level or '-' }}</td>
+        <td>{{ s.type }}</td>
+        <td>{{ 'Active' if s.is_active else 'Inactive' }}</td>
+        <td>
+          <form method="post" action="{{ url_for('toggle_slot', slot_id=s._id) }}">
+            <button type="submit">{{ 'Deactivate' if s.is_active else 'Activate' }}</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}
